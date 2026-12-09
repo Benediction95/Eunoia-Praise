@@ -93,7 +93,7 @@ header.scrolled .menu-btn{color:var(--ink);background:rgba(20,35,58,.06)}
 .tag{border-radius:12px;padding:7px 16px;font-size:13px;letter-spacing:.3px;margin-bottom:20px}
 .hero h1{text-shadow:0 2px 24px rgba(5,30,90,.3);font-weight:600;font-size:clamp(34px,4.6vw,60px);line-height:1.08;letter-spacing:-2px;max-width:900px}
 .hero h1 em{font-family:'Pinyon Script',cursive;font-style:normal;font-weight:400;letter-spacing:0;font-size:1.15em;display:inline-block;padding:0 .08em}
-.hero p.sub{text-shadow:0 1px 12px rgba(5,25,70,.65),0 0 2px rgba(5,25,70,.5);font-weight:500;margin-top:20px;max-width:540px;font-size:clamp(15px,1.4vw,18px);color:rgba(255,255,255,.94)}
+.hero p.sub{text-shadow:0 1px 14px rgba(5,25,70,.8),0 0 3px rgba(5,25,70,.6);font-weight:500;margin-top:20px;max-width:540px;font-size:clamp(15px,1.4vw,18px);color:rgba(255,255,255,.94)}
 .cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap;justify-content:center}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:14px;padding:12px 28px;font-size:15px;font-weight:600;transition:transform .2s;cursor:pointer;border:0}
 .btn:hover{transform:scale(1.05)}
@@ -266,28 +266,17 @@ footer .links a:hover{opacity:1}
 
 
 
-/* ---------- 또렷한 하늘 배경 ---------- */
-.sky{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#0f4fc0 0%,#2a7be6 38%,#5ea6f3 68%,#a9d3fa 88%,#e4f1fd 100%)}
-.sky .cl{position:absolute;left:0;opacity:.95;will-change:transform;animation:drift linear infinite}
-.sky .c1{top:14%;width:34vw;animation-duration:150s;animation-delay:-40s}
-.sky .c2{top:34%;width:22vw;animation-duration:120s;animation-delay:-95s;opacity:.85}
-.sky .c3{top:8%;width:15vw;animation-duration:170s;animation-delay:-130s;opacity:.8}
-.sky .c4{top:44%;width:28vw;animation-duration:140s;animation-delay:-10s;opacity:.9}
-.sky .c5{top:26%;width:12vw;animation-duration:190s;animation-delay:-70s;opacity:.7}
-@keyframes drift{from{transform:translateX(-40vw)}to{transform:translateX(110vw)}}
-.sky .bank{position:absolute;left:0;right:0;bottom:0;height:24vw}
-.sky .bank img{position:absolute;bottom:-3vw;animation:sway 16s ease-in-out infinite alternate}
-.sky .bank img:nth-child(even){animation-duration:21s;animation-direction:alternate-reverse}
-.sky .bank::after{content:'';position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(180deg,rgba(250,248,242,0),var(--cream))}
-@keyframes sway{from{transform:translateX(-1.5vw)}to{transform:translateX(1.5vw)}}
+/* ---------- 하늘·들판 배경 영상 ---------- */
+.sky{position:absolute;inset:0;overflow:hidden;background:#4f9fea url(assets/hero-meadow.jpg) center/cover}
+.sky video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transform:scale(1.22);transform-origin:50% 0}
+.sky::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,70,170,.38) 0%,rgba(12,70,170,.12) 30%,rgba(12,70,170,.05) 55%,rgba(0,30,10,.18) 100%)}
 .cloud-word{width:min(880px,88vw);margin:0 auto 6px;animation:fade-up .8s cubic-bezier(.22,1,.36,1) backwards,floaty 10s ease-in-out 1s infinite}
 .cloud-word img{width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(10,50,130,.22))}
 @keyframes floaty{0%,100%{transform:translate(0,0)}25%{transform:translate(14px,-8px)}50%{transform:translate(0,-14px)}75%{transform:translate(-14px,-6px)}}
-@media (prefers-reduced-motion:reduce){.sky .cl,.sky .bank img,.cloud-word{animation:none}}
+@media (prefers-reduced-motion:reduce){.cloud-word{animation:none}}
 .hero .btn-glass{background:rgba(10,60,160,.22)}
 @media (max-width:700px){
-  .sky .bank{transform:scale(2.3);transform-origin:50% 100%}
-  .sky .c1{width:70vw}.sky .c2{width:46vw}.sky .c3{width:32vw}.sky .c4{width:58vw;top:56%}.sky .c5{width:26vw}
+  .sky video{transform:scale(1.12)}
 }
 
 /* ---------- Now playing (우측 상단 미니 플레이어) ---------- */
@@ -418,18 +407,9 @@ header.scrolled nav a.on{color:var(--blue)}
   <!-- HERO -->
   <section class="hero" data-page="home">
     <div class="sky" aria-hidden="true">
-      <img class="cl c1" src="assets/cloud-3.png" alt="">
-      <img class="cl c2" src="assets/cloud-2.png" alt="">
-      <img class="cl c3" src="assets/cloud-4.png" alt="">
-      <img class="cl c4" src="assets/cloud-1.png" alt="">
-      <img class="cl c5" src="assets/cloud-4.png" alt="">
-      <div class="bank">
-        <img src="assets/cloud-3.png" alt="" style="left:-6%;width:46vw">
-        <img src="assets/cloud-1.png" alt="" style="left:28%;width:40vw;bottom:-4vw">
-        <img src="assets/cloud-3.png" alt="" style="left:60%;width:50vw">
-        <img src="assets/cloud-2.png" alt="" style="left:14%;width:30vw;bottom:-7vw">
-        <img src="assets/cloud-1.png" alt="" style="left:76%;width:34vw;bottom:-6vw">
-      </div>
+      <video autoplay muted loop playsinline preload="auto" poster="assets/hero-meadow.jpg">
+        <source src="assets/hero-meadow.mp4" type="video/mp4">
+      </video>
     </div>
     <div class="halo" aria-hidden="true"></div>
     <div class="rays" aria-hidden="true"></div>
