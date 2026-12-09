@@ -255,9 +255,11 @@ section{padding:120px 0;position:relative}
 
 /* ---------- Footer ---------- */
 footer{background:var(--blue);color:#fff;padding:80px 0 40px;overflow:hidden;position:relative}
-footer .fcross{position:absolute;right:6%;top:-30px;width:180px;height:270px;fill:rgba(255,255,255,.08)}
+footer .fflowers{position:absolute;inset:0;background:url(assets/footer-flowers.jpg) center 70%/cover;opacity:.28;mix-blend-mode:luminosity;-webkit-mask:linear-gradient(180deg,transparent 0%,#000 55%);mask:linear-gradient(180deg,transparent 0%,#000 55%);pointer-events:none}
+footer .flogo{position:relative;color:#fff;font-size:clamp(64px,10vw,128px);letter-spacing:-2px}
+footer .flogo .star{font-size:.3em;top:-.05em;right:-.32em}
 footer .big{font-family:'Pinyon Script',cursive;font-size:clamp(48px,8vw,110px);line-height:1;opacity:.95;position:relative}
-.sdg{position:relative;display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;letter-spacing:3px;opacity:.85}
+.sdg{position:relative;display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;letter-spacing:3px;opacity:.85}
 .sdg svg{width:10px;height:15px;fill:#fff}
 footer .row{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:30px;padding-top:26px;border-top:1px solid rgba(255,255,255,.25);font-size:14px}
 footer .links{display:flex;gap:22px}
@@ -271,11 +273,11 @@ footer .links a:hover{opacity:1}
 .sky video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transform:scale(1.22);transform-origin:50% 0}
 .sky::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,70,170,.38) 0%,rgba(12,70,170,.12) 30%,rgba(12,70,170,.05) 55%,rgba(0,30,10,.18) 100%)}
 .cloud-word{--h:clamp(50px,9vw,128px);display:flex;justify-content:center;align-items:flex-end;height:var(--h);margin:0 auto 10px;filter:drop-shadow(0 16px 26px rgba(10,50,130,.22))}
-.cloud-word .lt{position:relative;height:100%;aspect-ratio:var(--w)/184;margin:0 -.4%;animation:bob var(--t) ease-in-out var(--dl) infinite}
+.cloud-word .lt{flex:none;position:relative;height:100%;aspect-ratio:var(--w)/192;margin:0 .2%;animation:bob var(--t) ease-in-out var(--dl) infinite}
 .cloud-word .lt img{position:absolute;inset:0;width:100%;height:100%;animation:morph var(--m) ease-in-out infinite}
 .cloud-word .lt img:nth-child(2){animation-delay:calc(var(--m) / -3)}
 .cloud-word .lt img:nth-child(3){animation-delay:calc(var(--m) / -1.5)}
-.cloud-word .sp{width:calc(var(--h) * .32)}
+.cloud-word .sp{flex:none;width:calc(var(--h) * .34)}
 @keyframes bob{
   0%,100%{transform:translate(0,0) rotate(0) scale(1)}
   25%{transform:translate(2px,-6px) rotate(-2.5deg) scale(1.03,.98)}
@@ -428,7 +430,7 @@ header.scrolled nav a.on{color:var(--blue)}
     </div>
 
     <div class="wrap hero-content">
-      <h2 class="cloud-word fu d1" aria-label="eunoia praise"><span class="lt" style="--w:110;--t:6.2s;--dl:-4.4s;--m:9.5s"><img src="assets/cloud-letters/00-e-0.png" alt=""><img src="assets/cloud-letters/00-e-1.png" alt=""><img src="assets/cloud-letters/00-e-2.png" alt=""></span><span class="lt" style="--w:105;--t:7.3s;--dl:-5.0s;--m:8.3s"><img src="assets/cloud-letters/01-u-0.png" alt=""><img src="assets/cloud-letters/01-u-1.png" alt=""><img src="assets/cloud-letters/01-u-2.png" alt=""></span><span class="lt" style="--w:107;--t:5.5s;--dl:-6.7s;--m:9.0s"><img src="assets/cloud-letters/02-n-0.png" alt=""><img src="assets/cloud-letters/02-n-1.png" alt=""><img src="assets/cloud-letters/02-n-2.png" alt=""></span><span class="lt" style="--w:116;--t:6.2s;--dl:-8.0s;--m:9.9s"><img src="assets/cloud-letters/03-o-0.png" alt=""><img src="assets/cloud-letters/03-o-1.png" alt=""><img src="assets/cloud-letters/03-o-2.png" alt=""></span><span class="lt" style="--w:51;--t:8.0s;--dl:-3.8s;--m:10.6s"><img src="assets/cloud-letters/04-i-0.png" alt=""><img src="assets/cloud-letters/04-i-1.png" alt=""><img src="assets/cloud-letters/04-i-2.png" alt=""></span><span class="lt" style="--w:103;--t:6.0s;--dl:-5.1s;--m:11.5s"><img src="assets/cloud-letters/05-a-0.png" alt=""><img src="assets/cloud-letters/05-a-1.png" alt=""><img src="assets/cloud-letters/05-a-2.png" alt=""></span><span class="sp"></span><span class="lt" style="--w:112;--t:7.1s;--dl:-5.9s;--m:10.7s"><img src="assets/cloud-letters/06-p-0.png" alt=""><img src="assets/cloud-letters/06-p-1.png" alt=""><img src="assets/cloud-letters/06-p-2.png" alt=""></span><span class="lt" style="--w:80;--t:5.7s;--dl:-6.1s;--m:10.4s"><img src="assets/cloud-letters/07-r-0.png" alt=""><img src="assets/cloud-letters/07-r-1.png" alt=""><img src="assets/cloud-letters/07-r-2.png" alt=""></span><span class="lt" style="--w:106;--t:6.4s;--dl:-0.2s;--m:11.5s"><img src="assets/cloud-letters/08-a-0.png" alt=""><img src="assets/cloud-letters/08-a-1.png" alt=""><img src="assets/cloud-letters/08-a-2.png" alt=""></span><span class="lt" style="--w:52;--t:6.9s;--dl:-5.8s;--m:11.5s"><img src="assets/cloud-letters/09-i-0.png" alt=""><img src="assets/cloud-letters/09-i-1.png" alt=""><img src="assets/cloud-letters/09-i-2.png" alt=""></span><span class="lt" style="--w:93;--t:7.6s;--dl:-7.4s;--m:9.6s"><img src="assets/cloud-letters/10-s-0.png" alt=""><img src="assets/cloud-letters/10-s-1.png" alt=""><img src="assets/cloud-letters/10-s-2.png" alt=""></span><span class="lt" style="--w:108;--t:7.9s;--dl:-3.6s;--m:11.7s"><img src="assets/cloud-letters/11-e-0.png" alt=""><img src="assets/cloud-letters/11-e-1.png" alt=""><img src="assets/cloud-letters/11-e-2.png" alt=""></span></h2>
+      <h2 class="cloud-word fu d1" aria-label="eunoia praise"><span class="lt" style="--w:117;--t:6.2s;--dl:-4.4s;--m:9.5s"><img src="assets/cloud-letters/00-e-0.png" alt=""><img src="assets/cloud-letters/00-e-1.png" alt=""><img src="assets/cloud-letters/00-e-2.png" alt=""></span><span class="lt" style="--w:117;--t:7.3s;--dl:-5.0s;--m:8.3s"><img src="assets/cloud-letters/01-u-0.png" alt=""><img src="assets/cloud-letters/01-u-1.png" alt=""><img src="assets/cloud-letters/01-u-2.png" alt=""></span><span class="lt" style="--w:120;--t:5.5s;--dl:-6.7s;--m:9.0s"><img src="assets/cloud-letters/02-n-0.png" alt=""><img src="assets/cloud-letters/02-n-1.png" alt=""><img src="assets/cloud-letters/02-n-2.png" alt=""></span><span class="lt" style="--w:123;--t:6.2s;--dl:-8.0s;--m:9.9s"><img src="assets/cloud-letters/03-o-0.png" alt=""><img src="assets/cloud-letters/03-o-1.png" alt=""><img src="assets/cloud-letters/03-o-2.png" alt=""></span><span class="lt" style="--w:59;--t:8.0s;--dl:-3.8s;--m:10.6s"><img src="assets/cloud-letters/04-i-0.png" alt=""><img src="assets/cloud-letters/04-i-1.png" alt=""><img src="assets/cloud-letters/04-i-2.png" alt=""></span><span class="lt" style="--w:118;--t:6.0s;--dl:-5.1s;--m:11.5s"><img src="assets/cloud-letters/05-a-0.png" alt=""><img src="assets/cloud-letters/05-a-1.png" alt=""><img src="assets/cloud-letters/05-a-2.png" alt=""></span><span class="sp"></span><span class="lt" style="--w:117;--t:7.1s;--dl:-5.9s;--m:10.7s"><img src="assets/cloud-letters/06-p-0.png" alt=""><img src="assets/cloud-letters/06-p-1.png" alt=""><img src="assets/cloud-letters/06-p-2.png" alt=""></span><span class="lt" style="--w:87;--t:5.7s;--dl:-6.1s;--m:10.4s"><img src="assets/cloud-letters/07-r-0.png" alt=""><img src="assets/cloud-letters/07-r-1.png" alt=""><img src="assets/cloud-letters/07-r-2.png" alt=""></span><span class="lt" style="--w:116;--t:6.4s;--dl:-0.2s;--m:11.5s"><img src="assets/cloud-letters/08-a-0.png" alt=""><img src="assets/cloud-letters/08-a-1.png" alt=""><img src="assets/cloud-letters/08-a-2.png" alt=""></span><span class="lt" style="--w:60;--t:6.9s;--dl:-5.8s;--m:11.5s"><img src="assets/cloud-letters/09-i-0.png" alt=""><img src="assets/cloud-letters/09-i-1.png" alt=""><img src="assets/cloud-letters/09-i-2.png" alt=""></span><span class="lt" style="--w:108;--t:7.6s;--dl:-7.4s;--m:9.6s"><img src="assets/cloud-letters/10-s-0.png" alt=""><img src="assets/cloud-letters/10-s-1.png" alt=""><img src="assets/cloud-letters/10-s-2.png" alt=""></span><span class="lt" style="--w:119;--t:7.9s;--dl:-3.6s;--m:11.7s"><img src="assets/cloud-letters/11-e-0.png" alt=""><img src="assets/cloud-letters/11-e-1.png" alt=""><img src="assets/cloud-letters/11-e-2.png" alt=""></span></h2>
       <div class="light-cross fu d1" aria-hidden="true"><svg viewBox="0 0 60 90"><use href="#cross"/></svg></div>
       <span class="tag glass fu d1">NEW · 2nd Single 「Fearless in your Love」</span>
       <h1 class="fu d2">We praise the Lord<br>by <em>eunoia</em></h1>
@@ -635,10 +637,10 @@ header.scrolled nav a.on{color:var(--blue)}
 </main>
 
 <footer>
-  <svg class="fcross" viewBox="0 0 60 90" aria-hidden="true"><use href="#cross"/></svg>
+  <div class="fflowers" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="big">eunoia praise</div>
-    <div class="sdg"><svg viewBox="0 0 60 90"><use href="#cross"/></svg>SOLI DEO GLORIA</div>
+    <a href="#home" class="logo flogo" aria-label="eunoia praise 홈">eunoia<span class="star">✦</span></a>
+    <div class="sdg">WE PRAISE THE LORD BY EUNOIA</div>
     <div class="row">
       <div>© 2026 eunoia praise · 유노이아 프레이즈</div>
       <div class="links">
