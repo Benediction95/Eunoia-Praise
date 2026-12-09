@@ -66,9 +66,8 @@ header.scrolled .menu-btn{color:var(--ink);background:rgba(20,35,58,.06)}
 .mobile-nav{display:none}
 
 /* ---------- Hero ---------- */
-.hero{position:relative;height:100vh;min-height:760px;overflow:hidden;color:#fff;background:#1c5fd0;padding:0}
-.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,40,110,.28) 0%,rgba(10,40,110,0) 38%,rgba(0,0,0,0) 70%,rgba(0,0,0,.25) 100%);pointer-events:none;z-index:1}
+.hero{position:relative;height:100vh;min-height:780px;overflow:hidden;color:#fff;background:#1c5fd0;padding:0}
+
 /* 위에서 내려오는 빛줄기 */
 .rays{position:absolute;left:50%;top:-10%;width:180vmax;height:140vh;transform:translateX(-50%);z-index:1;pointer-events:none;mix-blend-mode:screen;
   background:repeating-conic-gradient(from 168deg at 50% 0%,rgba(255,255,255,.0) 0deg,rgba(255,255,255,.16) 2.5deg,rgba(255,255,255,0) 5deg,rgba(255,255,255,0) 9deg);
@@ -77,7 +76,7 @@ header.scrolled .menu-btn{color:var(--ink);background:rgba(20,35,58,.06)}
 @keyframes sway{from{transform:translateX(-50%) rotate(-2.5deg)}to{transform:translateX(-50%) rotate(2.5deg)}}
 .halo{position:absolute;left:50%;top:-140px;width:620px;height:420px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,250,225,.55),rgba(255,255,255,.12) 55%,transparent);z-index:1;pointer-events:none}
 /* 빛나는 십자가 */
-.light-cross{width:34px;height:52px;margin:0 auto 22px;filter:drop-shadow(0 0 10px rgba(255,255,255,.95)) drop-shadow(0 0 26px rgba(255,236,170,.75));animation:glow 4.5s ease-in-out infinite}
+.light-cross{width:24px;height:36px;margin:0 auto 16px;filter:drop-shadow(0 0 10px rgba(255,255,255,.95)) drop-shadow(0 0 26px rgba(255,236,170,.75));animation:glow 4.5s ease-in-out infinite}
 .light-cross svg{width:100%;height:100%;fill:#fff}
 @keyframes glow{50%{filter:drop-shadow(0 0 16px #fff) drop-shadow(0 0 38px rgba(255,236,170,.95))}}
 /* 날아가는 비둘기 */
@@ -90,9 +89,9 @@ header.scrolled .menu-btn{color:var(--ink);background:rgba(20,35,58,.06)}
 @keyframes fly{0%{transform:translate(0,0)}25%{transform:translate(32vw,-26px)}50%{transform:translate(64vw,10px)}75%{transform:translate(96vw,-18px)}100%{transform:translate(128vw,0)}}
 @keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(.82) translateY(3px)}}
 
-.hero-content{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(104px,15vh,160px)}
+.hero-content{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(96px,12vh,130px)}
 .tag{border-radius:12px;padding:7px 16px;font-size:13px;letter-spacing:.3px;margin-bottom:20px}
-.hero h1{text-shadow:0 2px 24px rgba(5,30,90,.25);font-weight:600;font-size:clamp(40px,6.4vw,78px);line-height:1.08;letter-spacing:-2px;max-width:900px}
+.hero h1{text-shadow:0 2px 24px rgba(5,30,90,.3);font-weight:600;font-size:clamp(34px,4.6vw,60px);line-height:1.08;letter-spacing:-2px;max-width:900px}
 .hero h1 em{font-family:'Pinyon Script',cursive;font-style:normal;font-weight:400;letter-spacing:0;font-size:1.15em;display:inline-block;padding:0 .08em}
 .hero p.sub{text-shadow:0 1px 12px rgba(5,25,70,.65),0 0 2px rgba(5,25,70,.5);font-weight:500;margin-top:20px;max-width:540px;font-size:clamp(15px,1.4vw,18px);color:rgba(255,255,255,.94)}
 .cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap;justify-content:center}
@@ -266,6 +265,31 @@ footer .links a{opacity:.85}
 footer .links a:hover{opacity:1}
 
 
+
+/* ---------- 또렷한 하늘 배경 ---------- */
+.sky{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#0f4fc0 0%,#2a7be6 38%,#5ea6f3 68%,#a9d3fa 88%,#e4f1fd 100%)}
+.sky .cl{position:absolute;left:0;opacity:.95;will-change:transform;animation:drift linear infinite}
+.sky .c1{top:14%;width:34vw;animation-duration:150s;animation-delay:-40s}
+.sky .c2{top:34%;width:22vw;animation-duration:120s;animation-delay:-95s;opacity:.85}
+.sky .c3{top:8%;width:15vw;animation-duration:170s;animation-delay:-130s;opacity:.8}
+.sky .c4{top:44%;width:28vw;animation-duration:140s;animation-delay:-10s;opacity:.9}
+.sky .c5{top:26%;width:12vw;animation-duration:190s;animation-delay:-70s;opacity:.7}
+@keyframes drift{from{transform:translateX(-40vw)}to{transform:translateX(110vw)}}
+.sky .bank{position:absolute;left:0;right:0;bottom:0;height:24vw}
+.sky .bank img{position:absolute;bottom:-3vw;animation:sway 16s ease-in-out infinite alternate}
+.sky .bank img:nth-child(even){animation-duration:21s;animation-direction:alternate-reverse}
+.sky .bank::after{content:'';position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(180deg,rgba(250,248,242,0),var(--cream))}
+@keyframes sway{from{transform:translateX(-1.5vw)}to{transform:translateX(1.5vw)}}
+.cloud-word{width:min(880px,88vw);margin:0 auto 6px;animation:fade-up .8s cubic-bezier(.22,1,.36,1) backwards,floaty 10s ease-in-out 1s infinite}
+.cloud-word img{width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(10,50,130,.22))}
+@keyframes floaty{0%,100%{transform:translate(0,0)}25%{transform:translate(14px,-8px)}50%{transform:translate(0,-14px)}75%{transform:translate(-14px,-6px)}}
+@media (prefers-reduced-motion:reduce){.sky .cl,.sky .bank img,.cloud-word{animation:none}}
+.hero .btn-glass{background:rgba(10,60,160,.22)}
+@media (max-width:700px){
+  .sky .bank{transform:scale(2.3);transform-origin:50% 100%}
+  .sky .c1{width:70vw}.sky .c2{width:46vw}.sky .c3{width:32vw}.sky .c4{width:58vw;top:56%}.sky .c5{width:26vw}
+}
+
 /* ---------- Now playing (우측 상단 미니 플레이어) ---------- */
 .np{display:flex;align-items:center;gap:10px;padding:5px 5px 5px 12px;border-radius:14px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);transition:background .3s,box-shadow .3s}
 #viz{display:block;width:64px;height:20px;flex:none}
@@ -393,10 +417,20 @@ header.scrolled nav a.on{color:var(--blue)}
 <main>
   <!-- HERO -->
   <section class="hero" data-page="home">
-    <img class="poster" src="assets/hero-poster.jpg" alt="" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg" aria-hidden="true">
-      <source src="assets/hero-loop.mp4" type="video/mp4">
-    </video>
+    <div class="sky" aria-hidden="true">
+      <img class="cl c1" src="assets/cloud-3.png" alt="">
+      <img class="cl c2" src="assets/cloud-2.png" alt="">
+      <img class="cl c3" src="assets/cloud-4.png" alt="">
+      <img class="cl c4" src="assets/cloud-1.png" alt="">
+      <img class="cl c5" src="assets/cloud-4.png" alt="">
+      <div class="bank">
+        <img src="assets/cloud-3.png" alt="" style="left:-6%;width:46vw">
+        <img src="assets/cloud-1.png" alt="" style="left:28%;width:40vw;bottom:-4vw">
+        <img src="assets/cloud-3.png" alt="" style="left:60%;width:50vw">
+        <img src="assets/cloud-2.png" alt="" style="left:14%;width:30vw;bottom:-7vw">
+        <img src="assets/cloud-1.png" alt="" style="left:76%;width:34vw;bottom:-6vw">
+      </div>
+    </div>
     <div class="halo" aria-hidden="true"></div>
     <div class="rays" aria-hidden="true"></div>
     <div class="doves" aria-hidden="true">
@@ -406,6 +440,7 @@ header.scrolled nav a.on{color:var(--blue)}
     </div>
 
     <div class="wrap hero-content">
+      <h2 class="cloud-word fu d1"><img src="assets/cloud-text.png" alt="eunoia praise"></h2>
       <div class="light-cross fu d1" aria-hidden="true"><svg viewBox="0 0 60 90"><use href="#cross"/></svg></div>
       <span class="tag glass fu d1">NEW · 2nd Single 「Fearless in your Love」</span>
       <h1 class="fu d2">We praise the Lord<br>by <em>eunoia</em></h1>
