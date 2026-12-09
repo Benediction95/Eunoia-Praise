@@ -8,9 +8,11 @@
 <meta property="og:title" content="eunoia praise | 유노이아 프레이즈">
 <meta property="og:description" content="We praise the Lord by eunoia">
 <meta property="og:image" content="assets/cover-fearless.jpg">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <style>
@@ -41,8 +43,12 @@ svg.ic{width:1em;height:1em;fill:currentColor;flex:none}
 .hero h1,.tag,.btn,.btn-contact,header nav,.mobile-nav a,.eyebrow,.h2,.rel h3,.vcard h3,.vcard small,.credit b,.panel h3,.tl strong,.tl time,.way strong,.values strong,.player .title,.player .ctrl a,.player .ctrl button,.chip,.badge,footer .row,.word b,.verse blockquote,.verse cite,.ev-meta b,.tracks li,.sdg{font-family:var(--display)}
 
 /* Logo */
-.logo{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:28px;letter-spacing:-.5px;color:#fff;position:relative;line-height:1;display:inline-block}
-.logo .star{position:absolute;top:-6px;right:-10px;font-size:13px}
+.logo{position:relative;display:inline-block;line-height:0}
+.logo img{height:34px;width:auto;display:block;transition:opacity .3s}
+.logo .lb{position:absolute;left:0;top:0;opacity:0}
+header.scrolled .logo .lw{opacity:0}
+header.scrolled .logo .lb{opacity:1}
+.h1-logo{display:inline-block;height:.92em;width:auto;vertical-align:-.08em;margin-left:.18em;filter:drop-shadow(0 2px 14px rgba(5,30,90,.3))}
 
 /* Liquid glass */
 .glass{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 1px 1px rgba(255,255,255,.25);position:relative;overflow:hidden}
@@ -58,7 +64,6 @@ header nav a:hover{color:#fff}
 .btn-contact:hover{transform:scale(1.05)}
 .btn-contact i{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--blue);color:#fff;font-style:normal}
 header.scrolled{background:rgba(250,248,242,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(20,35,58,.06)}
-header.scrolled .logo{color:var(--blue)}
 header.scrolled nav a{color:var(--muted)}
 header.scrolled nav a:hover{color:var(--ink)}
 .menu-btn{display:none;width:40px;height:40px;border-radius:12px;border:0;color:#fff;font-size:18px;cursor:pointer}
@@ -256,8 +261,7 @@ section{padding:120px 0;position:relative}
 /* ---------- Footer ---------- */
 footer{background:var(--blue);color:#fff;padding:80px 0 40px;overflow:hidden;position:relative}
 footer .fflowers{position:absolute;inset:0;background:url(assets/footer-flowers.jpg) center 70%/cover;opacity:.28;mix-blend-mode:luminosity;-webkit-mask:linear-gradient(180deg,transparent 0%,#000 55%);mask:linear-gradient(180deg,transparent 0%,#000 55%);pointer-events:none}
-footer .flogo{position:relative;color:#fff;font-size:clamp(64px,10vw,128px);letter-spacing:-2px}
-footer .flogo .star{font-size:.3em;top:-.05em;right:-.32em}
+footer .flogo img{height:clamp(64px,9vw,120px)}
 footer .big{font-family:'Pinyon Script',cursive;font-size:clamp(48px,8vw,110px);line-height:1;opacity:.95;position:relative}
 .sdg{position:relative;display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;letter-spacing:3px;opacity:.85}
 .sdg svg{width:10px;height:15px;fill:#fff}
@@ -385,7 +389,7 @@ header.scrolled nav a.on{color:var(--blue)}
 
 <header id="top">
   <div class="wrap bar">
-    <a href="#home" class="logo" aria-label="eunoia praise 홈">eunoia<span class="star">✦</span></a>
+    <a href="#home" class="logo" aria-label="eunoia praise 홈"><img class="lw" src="assets/logo-white.png" alt="eunoia"><img class="lb" src="assets/logo-blue.png" alt="" aria-hidden="true"></a>
     <nav aria-label="주요 메뉴">
       <a href="#about">소개</a>
       <a href="#music">음원</a>
@@ -433,7 +437,7 @@ header.scrolled nav a.on{color:var(--blue)}
       <h2 class="cloud-word fu d1" aria-label="eunoia praise"><span class="lt" style="--w:117;--t:6.2s;--dl:-4.4s;--m:9.5s"><img src="assets/cloud-letters/00-e-0.png" alt=""><img src="assets/cloud-letters/00-e-1.png" alt=""><img src="assets/cloud-letters/00-e-2.png" alt=""></span><span class="lt" style="--w:117;--t:7.3s;--dl:-5.0s;--m:8.3s"><img src="assets/cloud-letters/01-u-0.png" alt=""><img src="assets/cloud-letters/01-u-1.png" alt=""><img src="assets/cloud-letters/01-u-2.png" alt=""></span><span class="lt" style="--w:120;--t:5.5s;--dl:-6.7s;--m:9.0s"><img src="assets/cloud-letters/02-n-0.png" alt=""><img src="assets/cloud-letters/02-n-1.png" alt=""><img src="assets/cloud-letters/02-n-2.png" alt=""></span><span class="lt" style="--w:123;--t:6.2s;--dl:-8.0s;--m:9.9s"><img src="assets/cloud-letters/03-o-0.png" alt=""><img src="assets/cloud-letters/03-o-1.png" alt=""><img src="assets/cloud-letters/03-o-2.png" alt=""></span><span class="lt" style="--w:59;--t:8.0s;--dl:-3.8s;--m:10.6s"><img src="assets/cloud-letters/04-i-0.png" alt=""><img src="assets/cloud-letters/04-i-1.png" alt=""><img src="assets/cloud-letters/04-i-2.png" alt=""></span><span class="lt" style="--w:118;--t:6.0s;--dl:-5.1s;--m:11.5s"><img src="assets/cloud-letters/05-a-0.png" alt=""><img src="assets/cloud-letters/05-a-1.png" alt=""><img src="assets/cloud-letters/05-a-2.png" alt=""></span><span class="sp"></span><span class="lt" style="--w:117;--t:7.1s;--dl:-5.9s;--m:10.7s"><img src="assets/cloud-letters/06-p-0.png" alt=""><img src="assets/cloud-letters/06-p-1.png" alt=""><img src="assets/cloud-letters/06-p-2.png" alt=""></span><span class="lt" style="--w:87;--t:5.7s;--dl:-6.1s;--m:10.4s"><img src="assets/cloud-letters/07-r-0.png" alt=""><img src="assets/cloud-letters/07-r-1.png" alt=""><img src="assets/cloud-letters/07-r-2.png" alt=""></span><span class="lt" style="--w:116;--t:6.4s;--dl:-0.2s;--m:11.5s"><img src="assets/cloud-letters/08-a-0.png" alt=""><img src="assets/cloud-letters/08-a-1.png" alt=""><img src="assets/cloud-letters/08-a-2.png" alt=""></span><span class="lt" style="--w:60;--t:6.9s;--dl:-5.8s;--m:11.5s"><img src="assets/cloud-letters/09-i-0.png" alt=""><img src="assets/cloud-letters/09-i-1.png" alt=""><img src="assets/cloud-letters/09-i-2.png" alt=""></span><span class="lt" style="--w:108;--t:7.6s;--dl:-7.4s;--m:9.6s"><img src="assets/cloud-letters/10-s-0.png" alt=""><img src="assets/cloud-letters/10-s-1.png" alt=""><img src="assets/cloud-letters/10-s-2.png" alt=""></span><span class="lt" style="--w:119;--t:7.9s;--dl:-3.6s;--m:11.7s"><img src="assets/cloud-letters/11-e-0.png" alt=""><img src="assets/cloud-letters/11-e-1.png" alt=""><img src="assets/cloud-letters/11-e-2.png" alt=""></span></h2>
       <div class="light-cross fu d1" aria-hidden="true"><svg viewBox="0 0 60 90"><use href="#cross"/></svg></div>
       <span class="tag glass fu d1">NEW · 2nd Single 「Fearless in your Love」</span>
-      <h1 class="fu d2">We praise the Lord<br>by <em>eunoia</em></h1>
+      <h1 class="fu d2">We praise the Lord<br>by<img class="h1-logo" src="assets/logo-white.png" alt="eunoia"></h1>
       <p class="sub fu d3">하나님을 향한 선한 마음으로,<br>처음 느낀 찬양의 기쁨을 잊지 않고 함께 예배합니다.</p>
       <div class="cta fu d4">
         <button type="button" class="btn btn-white" data-play="0">▶ 최신곡 듣기</button>
@@ -639,7 +643,7 @@ header.scrolled nav a.on{color:var(--blue)}
 <footer>
   <div class="fflowers" aria-hidden="true"></div>
   <div class="wrap">
-    <a href="#home" class="logo flogo" aria-label="eunoia praise 홈">eunoia<span class="star">✦</span></a>
+    <a href="#home" class="logo flogo" aria-label="eunoia praise 홈"><img src="assets/logo-white.png" alt="eunoia"></a>
     <div class="sdg">WE PRAISE THE LORD BY EUNOIA</div>
     <div class="row">
       <div>© 2026 eunoia praise · 유노이아 프레이즈</div>
