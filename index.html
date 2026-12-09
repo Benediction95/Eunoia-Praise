@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>eunoia praise | 유노이아 프레이즈</title>
-<meta name="description" content="We praise the Lord by eunoia — 아름다운 마음으로 하나님을 찬양하는 워십밴드, 유노이아 프레이즈.">
+<meta name="description" content="We praise the Lord by eunoia — 하나님을 향한 선한 마음으로 함께 찬양하고 예배하는 팀, 유노이아 프레이즈.">
 <meta property="og:title" content="eunoia praise | 유노이아 프레이즈">
 <meta property="og:description" content="We praise the Lord by eunoia">
-<meta property="og:image" content="assets/hero-poster.jpg">
+<meta property="og:image" content="assets/cover-fearless.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -20,11 +20,14 @@
   --sky:#cfe6fb;
   --sky-2:#e8f3fd;
   --cream:#faf8f2;
+  --gold:#e9c46a;
   --ink:#14233a;
   --muted:#5b6b82;
   --radius:22px;
   --display:'Wanted Sans Variable','Wanted Sans','Pretendard Variable',system-ui,sans-serif;
   --body:'Pretendard Variable',Pretendard,-apple-system,system-ui,sans-serif;
+  /* 아주 옅은 십자가 패턴 */
+  --cross-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88'%3E%3Cpath d='M42 30h4v10h10v4H46v14h-4V44H32v-4h10z' fill='%231f7fe0' fill-opacity='.028'/%3E%3C/svg%3E");
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -32,29 +35,29 @@ body{font-family:var(--body);color:var(--ink);background:var(--cream);line-heigh
 a{color:inherit;text-decoration:none}
 img,video{display:block;max-width:100%}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+svg.ic{width:1em;height:1em;fill:currentColor;flex:none}
 
-/* ---------- Type mix: Wanted Sans = 제목·버튼·라벨 / Pretendard = 본문 ---------- */
-.hero h1,.tag,.btn,.btn-contact,header nav,.mobile-nav a,.eyebrow,.h2,.album h3,.vcard h3,.vcard small,.member h4,.member p,.panel h3,.event strong,.event .date,.way strong,.values strong,.player .title,.player .ctrl a,.player .ctrl button,.chip,.art .badge,footer .row,.word b,.verse blockquote,.verse cite{font-family:var(--display)}
+/* Type mix: Wanted Sans = 제목·버튼·라벨 / Pretendard = 본문 */
+.hero h1,.tag,.btn,.btn-contact,header nav,.mobile-nav a,.eyebrow,.h2,.rel h3,.vcard h3,.vcard small,.credit b,.panel h3,.tl strong,.tl time,.way strong,.values strong,.player .title,.player .ctrl a,.player .ctrl button,.chip,.badge,footer .row,.word b,.verse blockquote,.verse cite,.ev-meta b,.tracks li,.sdg{font-family:var(--display)}
 
-/* ---------- Logo ---------- */
+/* Logo */
 .logo{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:28px;letter-spacing:-.5px;color:#fff;position:relative;line-height:1;display:inline-block}
 .logo .star{position:absolute;top:-6px;right:-10px;font-size:13px}
-.logo.blue{color:var(--blue)}
 
-/* ---------- Liquid glass ---------- */
+/* Liquid glass */
 .glass{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 1px 1px rgba(255,255,255,.25);position:relative;overflow:hidden}
 .glass::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.4px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.12) 25%,rgba(255,255,255,0) 45%,rgba(255,255,255,0) 60%,rgba(255,255,255,.15) 80%,rgba(255,255,255,.45));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 
-/* ---------- Header ---------- */
+/* Header */
 header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .35s,box-shadow .35s}
 header .bar{display:flex;align-items:center;justify-content:space-between;height:76px}
-header nav{display:flex;gap:34px;font-size:15px}
+header nav{display:flex;gap:30px;font-size:15px}
 header nav a{color:rgba(255,255,255,.92);transition:color .2s}
 header nav a:hover{color:#fff}
 .btn-contact{display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:14px;padding:5px 16px 5px 5px;font-size:14px;font-weight:600;transition:transform .2s}
 .btn-contact:hover{transform:scale(1.05)}
 .btn-contact i{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--blue);color:#fff;font-style:normal}
-header.scrolled{background:rgba(250,248,242,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(20,35,58,.06)}
+header.scrolled{background:rgba(250,248,242,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(20,35,58,.06)}
 header.scrolled .logo{color:var(--blue)}
 header.scrolled nav a{color:var(--muted)}
 header.scrolled nav a:hover{color:var(--ink)}
@@ -63,25 +66,47 @@ header.scrolled .menu-btn{color:var(--ink);background:rgba(20,35,58,.06)}
 .mobile-nav{display:none}
 
 /* ---------- Hero ---------- */
-.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;color:#fff;background:#1c5fd0}
+.hero{position:relative;height:100vh;min-height:680px;overflow:hidden;color:#fff;background:#1c5fd0;padding:0}
 .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,40,110,.25) 0%,rgba(10,40,110,0) 35%,rgba(0,0,0,0) 70%,rgba(0,0,0,.25) 100%);pointer-events:none}
-.hero-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(120px,18vh,190px)}
-.tag{border-radius:12px;padding:7px 16px;font-size:13px;letter-spacing:.3px;margin-bottom:22px}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,40,110,.28) 0%,rgba(10,40,110,0) 38%,rgba(0,0,0,0) 70%,rgba(0,0,0,.25) 100%);pointer-events:none;z-index:1}
+/* 위에서 내려오는 빛줄기 */
+.rays{position:absolute;left:50%;top:-10%;width:180vmax;height:140vh;transform:translateX(-50%);z-index:1;pointer-events:none;mix-blend-mode:screen;
+  background:repeating-conic-gradient(from 168deg at 50% 0%,rgba(255,255,255,.0) 0deg,rgba(255,255,255,.16) 2.5deg,rgba(255,255,255,0) 5deg,rgba(255,255,255,0) 9deg);
+  -webkit-mask:radial-gradient(ellipse 45% 70% at 50% 0%,#000 0%,rgba(0,0,0,.5) 45%,transparent 80%);mask:radial-gradient(ellipse 45% 70% at 50% 0%,#000 0%,rgba(0,0,0,.5) 45%,transparent 80%);
+  animation:sway 14s ease-in-out infinite alternate}
+@keyframes sway{from{transform:translateX(-50%) rotate(-2.5deg)}to{transform:translateX(-50%) rotate(2.5deg)}}
+.halo{position:absolute;left:50%;top:-140px;width:620px;height:420px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,250,225,.55),rgba(255,255,255,.12) 55%,transparent);z-index:1;pointer-events:none}
+/* 빛나는 십자가 */
+.light-cross{width:34px;height:52px;margin:0 auto 22px;filter:drop-shadow(0 0 10px rgba(255,255,255,.95)) drop-shadow(0 0 26px rgba(255,236,170,.75));animation:glow 4.5s ease-in-out infinite}
+.light-cross svg{width:100%;height:100%;fill:#fff}
+@keyframes glow{50%{filter:drop-shadow(0 0 16px #fff) drop-shadow(0 0 38px rgba(255,236,170,.95))}}
+/* 날아가는 비둘기 */
+.doves{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.dove{position:absolute;left:-12%;fill:#fff;filter:drop-shadow(0 4px 10px rgba(10,40,110,.25));animation:fly linear infinite}
+.dove svg{width:100%;height:auto;display:block;fill:#fff;animation:flap 1.1s ease-in-out infinite alternate;transform-origin:50% 70%}
+.dove.d-1{top:22%;width:64px;animation-duration:26s;animation-delay:-4s}
+.dove.d-2{top:30%;width:42px;animation-duration:31s;animation-delay:-15s;opacity:.9}
+.dove.d-3{top:16%;width:34px;animation-duration:36s;animation-delay:-24s;opacity:.8}
+@keyframes fly{0%{transform:translate(0,0)}25%{transform:translate(32vw,-26px)}50%{transform:translate(64vw,10px)}75%{transform:translate(96vw,-18px)}100%{transform:translate(128vw,0)}}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(.82) translateY(3px)}}
+
+.hero-content{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(104px,15vh,160px)}
+.tag{border-radius:12px;padding:7px 16px;font-size:13px;letter-spacing:.3px;margin-bottom:20px}
 .hero h1{text-shadow:0 2px 24px rgba(5,30,90,.25);font-weight:600;font-size:clamp(40px,6.4vw,78px);line-height:1.08;letter-spacing:-2px;max-width:900px}
 .hero h1 em{font-family:'Pinyon Script',cursive;font-style:normal;font-weight:400;letter-spacing:0;font-size:1.15em;display:inline-block;padding:0 .08em}
-.hero p.sub{text-shadow:0 1px 12px rgba(5,25,70,.65),0 0 2px rgba(5,25,70,.5);font-weight:500;margin-top:22px;max-width:520px;font-size:clamp(15px,1.4vw,18px);color:rgba(255,255,255,.92)}
-.cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;justify-content:center}
+.hero p.sub{text-shadow:0 1px 12px rgba(5,25,70,.65),0 0 2px rgba(5,25,70,.5);font-weight:500;margin-top:20px;max-width:540px;font-size:clamp(15px,1.4vw,18px);color:rgba(255,255,255,.94)}
+.cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap;justify-content:center}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:14px;padding:12px 28px;font-size:15px;font-weight:600;transition:transform .2s;cursor:pointer;border:0}
 .btn:hover{transform:scale(1.05)}
 .btn:active{transform:scale(.97)}
 .btn-white{background:#fff;color:var(--ink)}
 .btn-glass{color:#fff}
 .btn-blue{background:var(--blue);color:#fff}
+.btn-line{border:1.5px solid #cfe0f3;color:var(--blue-deep);background:#fff}
 
-.player{position:absolute;z-index:3;right:clamp(16px,3vw,40px);bottom:clamp(16px,4vh,36px);width:300px}
+.player{position:absolute;z-index:4;right:clamp(16px,3vw,40px);bottom:clamp(16px,4vh,36px);width:300px}
 .player .card{display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:20px;padding:10px 16px 10px 10px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
-.player .cover{width:48px;height:48px;border-radius:14px;flex:none;background:radial-gradient(circle at 30% 30%,#fff 0,#d6ebff 30%,#7db8f2 75%,#3c8de6 100%);display:grid;place-items:center;font-family:'Pinyon Script',cursive;color:#fff;font-size:22px;text-shadow:0 1px 3px rgba(15,91,181,.5)}
+.player .cover{width:48px;height:48px;border-radius:12px;flex:none;object-fit:cover}
 .player .meta{flex:1;min-width:0}
 .player .title{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .player .artist{font-size:12px;color:var(--muted)}
@@ -93,114 +118,149 @@ header.scrolled .menu-btn{color:var(--ink);background:rgba(20,35,58,.06)}
 .player .ctrl .heart{flex:none;width:40px;border-radius:50%;color:var(--blue);font-size:16px}
 .player .ctrl a:hover,.player .ctrl button:hover{transform:scale(1.05)}
 
-.scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;font-size:12px;letter-spacing:2px;color:rgba(255,255,255,.8);text-transform:uppercase}
-
 /* fade-up */
 @keyframes fade-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 .fu{animation:fade-up .8s cubic-bezier(.22,1,.36,1) backwards}
 .d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}.d5{animation-delay:.8s}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
 .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.fu{animation:none}.reveal{opacity:1;transform:none;transition:none}.player .bar-fill{animation:none;width:30%}}
+@media (prefers-reduced-motion:reduce){.fu,.rays,.dove,.dove svg,.light-cross{animation:none}.dove{display:none}.reveal{opacity:1;transform:none;transition:none}.player .bar-fill{animation:none;width:30%}}
 
-/* ---------- Sections ---------- */
-section{padding:120px 0}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue)}
+/* ---------- Common section ---------- */
+section{padding:120px 0;position:relative}
+.patterned{background-color:var(--cream);background-image:var(--cross-pattern)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue)}
+.eyebrow svg{width:11px;height:16px;fill:var(--blue)}
 .h2{font-size:clamp(30px,4vw,48px);font-weight:750;letter-spacing:-1.4px;line-height:1.2;margin-top:12px}
 .h2 .script{font-family:'Pinyon Script',cursive;font-weight:400;color:var(--blue);letter-spacing:0;font-size:1.2em}
-.lead{color:var(--muted);font-size:17px;margin-top:18px;max-width:560px}
+.lead{color:var(--muted);font-size:17px;margin-top:18px;max-width:580px}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+/* 십자가 구분선 */
+.divider{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--blue);opacity:.75;margin:0 auto}
+.divider::before,.divider::after{content:'';height:1px;width:min(160px,22vw);background:linear-gradient(90deg,transparent,currentColor)}
+.divider::after{background:linear-gradient(90deg,currentColor,transparent)}
+.divider svg{width:14px;height:21px;fill:currentColor}
 
-/* About */
-.about{background:var(--cream);position:relative;overflow:hidden}
+/* ---------- About ---------- */
 .about .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
-.verse{position:relative;border-radius:28px;padding:56px 44px;background:linear-gradient(160deg,#e9f4ff 0%,#cfe6fb 55%,#a9d2f7 100%);overflow:hidden;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end}
-.verse .cloud{position:absolute;border-radius:50%;background:#fff;filter:blur(18px);opacity:.85}
-.verse blockquote{position:relative;font-weight:600;font-size:clamp(22px,2.3vw,28px);line-height:1.4;letter-spacing:-.5px;color:var(--blue-deep)}
-.verse .ko{position:relative;margin-top:16px;font-size:15px;color:#2b5a91}
-.verse cite{position:relative;display:inline-block;margin-top:18px;font-style:normal;font-size:13px;font-weight:700;letter-spacing:2px;color:var(--blue)}
+.verse{position:relative;border-radius:28px;padding:56px 44px;background:linear-gradient(170deg,#fffdf4 0%,#e9f4ff 30%,#cfe6fb 65%,#a9d2f7 100%);overflow:hidden;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end}
+.verse .vrays{position:absolute;inset:-20% -20% auto -20%;height:90%;background:repeating-conic-gradient(from 160deg at 50% 0%,rgba(255,240,190,0) 0deg,rgba(255,240,190,.45) 3deg,rgba(255,240,190,0) 6deg,rgba(255,240,190,0) 11deg);-webkit-mask:radial-gradient(ellipse 60% 80% at 50% 0%,#000,transparent 75%);mask:radial-gradient(ellipse 60% 80% at 50% 0%,#000,transparent 75%)}
+.verse .vcross{position:absolute;left:50%;top:34px;width:26px;height:40px;transform:translateX(-50%);fill:#e2b04a;filter:drop-shadow(0 0 10px rgba(255,220,140,.9))}
+.verse .vdove{position:absolute;right:30px;top:96px;width:74px;fill:#fff;filter:drop-shadow(0 6px 12px rgba(15,91,181,.25));transform:scaleX(-1) rotate(-8deg)}
+.verse blockquote{position:relative;font-weight:600;font-size:clamp(21px,2.2vw,26px);line-height:1.45;letter-spacing:-.5px;color:var(--blue-deep)}
+.verse .en{position:relative;margin-top:14px;font-size:14px;color:#2b5a91;font-style:italic}
+.verse cite{position:relative;display:inline-block;margin-top:16px;font-style:normal;font-size:13px;font-weight:700;letter-spacing:2px;color:var(--blue)}
 .word{display:flex;gap:16px;align-items:baseline;margin-top:34px;padding-top:28px;border-top:1px solid rgba(20,35,58,.1)}
 .word b{font-size:28px;font-weight:700;letter-spacing:-.5px;color:var(--blue-deep)}
 .word span{color:var(--muted);font-size:15px}
 .values{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
 .values div{background:#fff;border-radius:18px;padding:18px;box-shadow:0 1px 0 rgba(20,35,58,.05)}
+.values i{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--sky-2);color:var(--blue);margin-bottom:10px}
+.values i svg{width:16px;height:16px;fill:currentColor}
 .values strong{display:block;font-size:15px}
 .values small{color:var(--muted);font-size:13px}
 
-/* Music */
+/* ---------- Music ---------- */
 .music{background:linear-gradient(180deg,var(--cream) 0%,var(--sky-2) 100%)}
 .music .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.albums{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:54px}
-.album{background:#fff;border-radius:var(--radius);padding:14px 14px 22px;box-shadow:0 20px 50px -30px rgba(15,91,181,.45);transition:transform .35s cubic-bezier(.22,1,.36,1)}
-.album:hover{transform:translateY(-6px)}
-.art{aspect-ratio:1/1;border-radius:16px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
-.art .t{position:relative;font-family:'Pinyon Script',cursive;line-height:.95;color:#fff;text-shadow:0 2px 14px rgba(15,91,181,.45)}
-.art .badge{position:absolute;left:12px;top:12px;font-size:10px;font-weight:700;letter-spacing:1.5px;color:#fff;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);padding:5px 9px;border-radius:8px}
-.art .mini{position:absolute;right:14px;bottom:12px;font-family:'Baloo 2';font-weight:800;font-size:16px;color:#fff;opacity:.9}
-.art-1{background:radial-gradient(ellipse at 50% 120%,#fff 0,#ffffff00 55%),linear-gradient(170deg,#4f9ff0 0%,#9fcdf6 60%,#e6f2fd 100%)}
-.art-1 .t{font-size:clamp(46px,5vw,62px)}
-.art-2{background:repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 3px,rgba(0,0,0,.03) 3px 6px),linear-gradient(160deg,#78aee6 0%,#4b8ad6 100%)}
-.art-2 .t{font-size:clamp(34px,3.6vw,46px)}
-.art-2::before{content:'';position:absolute;inset:12px;border:2px dashed rgba(255,255,255,.55);border-radius:12px}
-.art-3{background:linear-gradient(180deg,#f3f8fe 0%,#d8eafb 100%)}
-.art-3 .t{color:var(--blue);text-shadow:none;font-size:clamp(34px,3.6vw,46px)}
-.art-3 .mini{color:var(--blue)}
-.art-3 .badge{color:var(--blue);background:rgba(31,127,224,.1)}
-.art .puff{position:absolute;border-radius:50%;background:#fff;filter:blur(14px)}
-.album h3{margin-top:18px;font-size:19px;font-weight:700;letter-spacing:-.3px;padding:0 6px}
-.album .info{font-size:13px;color:var(--muted);padding:0 6px;margin-top:2px}
-.album .ref{font-size:13.5px;color:var(--blue-deep);padding:0 6px;margin-top:10px}
+.releases{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:54px}
+.rel{background:#fff;border-radius:var(--radius);padding:14px 14px 24px;box-shadow:0 20px 50px -30px rgba(15,91,181,.45);transition:transform .35s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column}
+.rel:hover{transform:translateY(-6px)}
+.rel .cv{aspect-ratio:458/587;border-radius:14px;overflow:hidden;background:var(--sky-2)}
+.rel .cv img{width:100%;height:100%;object-fit:cover}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--blue);background:var(--sky-2);padding:5px 10px;border-radius:8px;margin:18px 6px 0;align-self:flex-start}
+.rel h3{margin-top:10px;font-size:20px;font-weight:700;letter-spacing:-.4px;padding:0 6px}
+.rel .ko{font-size:14px;color:var(--muted);padding:0 6px}
+.rel .date{font-size:13px;color:var(--muted);padding:0 6px;margin-top:6px}
+.rel .ref{font-size:13.5px;color:var(--blue-deep);padding:12px 6px 0;margin:12px 6px 0;border-top:1px dashed #d8e6f5}
+.tracks{list-style:none;padding:12px 6px 0;margin:12px 6px 0;border-top:1px dashed #d8e6f5;display:grid;gap:4px;font-size:14px}
+.tracks li span{color:var(--blue);font-weight:700;margin-right:8px;font-size:12px}
 
-/* Videos */
+/* ---------- Story timeline ---------- */
+.story .tl-wrap{position:relative;margin-top:60px;max-width:860px;margin-left:auto;margin-right:auto}
+.story .tl-wrap::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,#bcd8f4 6%,#bcd8f4 94%,transparent)}
+.tl{position:relative;display:grid;grid-template-columns:1fr 56px 1fr;align-items:center;margin-bottom:34px}
+.tl .pin{grid-column:2;justify-self:center;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px var(--cream),0 6px 16px rgba(15,91,181,.2);display:grid;place-items:center}
+.tl .pin svg{width:10px;height:15px;fill:var(--blue)}
+.tl .box{background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 14px 34px -26px rgba(15,91,181,.6)}
+.tl:nth-child(odd) .box{grid-column:1;grid-row:1;text-align:right}
+.tl:nth-child(even) .box{grid-column:3;grid-row:1}
+.tl time{font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--blue)}
+.tl strong{display:block;font-size:17px;margin-top:2px;letter-spacing:-.3px}
+.tl p{font-size:14px;color:var(--muted);margin-top:4px}
+
+/* ---------- Videos ---------- */
 .videos{background:var(--sky-2)}
 .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
-.vcard{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;background:#9cc8f2;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.vcard{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;background:#9cc8f2;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;transition:transform .35s cubic-bezier(.22,1,.36,1)}
 .vcard:hover{transform:translateY(-6px)}
-.vcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}
-.vcard::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(8,30,70,.72) 100%)}
+.vcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.vcard::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(8,30,70,.55) 62%,rgba(8,30,70,.9) 100%)}
 .vcard>*{position:relative;z-index:2}
-.vcard .play{position:absolute;z-index:2;top:20px;right:20px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:15px}
-.vcard small{font-size:12px;letter-spacing:1.5px;opacity:.85;font-weight:600}
-.vcard h3{font-size:21px;margin-top:4px;line-height:1.35}
-.vcard p{font-size:13px;opacity:.88;margin-top:6px}
-.vgrid .vcard:nth-child(1) img{object-position:50% 60%}
-.vgrid .vcard:nth-child(2) img{object-position:20% 50%}
-.vgrid .vcard:nth-child(3) img{object-position:80% 50%}
+.vcard .play{position:absolute;z-index:2;top:18px;right:18px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:14px}
+.vcard small{font-size:12px;letter-spacing:1.5px;opacity:.9;font-weight:600}
+.vcard h3{text-shadow:0 1px 8px rgba(0,0,0,.35);font-size:20px;margin-top:4px;line-height:1.35}
+.vcard p{font-size:13px;opacity:.88;margin-top:4px}
 
-/* Members */
-.members{background:var(--cream)}
-.mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:50px}
-.member{text-align:center}
-.member .ph{aspect-ratio:3/4;border-radius:20px;background:linear-gradient(170deg,#e3f0fc,#bcdcf8);position:relative;overflow:hidden;display:grid;place-items:center}
-.member .ph span{font-family:'Baloo 2';font-size:44px;font-weight:800;color:#fff;text-shadow:0 2px 10px rgba(31,127,224,.35)}
-.member h4{margin-top:14px;font-size:16px}
-.member p{font-size:13px;color:var(--muted)}
+/* ---------- Ministry ---------- */
+.ministry .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;margin-top:50px}
+.poster{border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(15,91,181,.6);transform:rotate(-1.5deg)}
+.ev{background:#fff;border-radius:26px;padding:34px;box-shadow:0 30px 60px -44px rgba(15,91,181,.6)}
+.ev .state{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:1px;color:#fff;background:var(--blue);padding:6px 12px;border-radius:999px}
+.ev h3{font-family:var(--display);font-size:clamp(26px,3vw,34px);letter-spacing:-1px;margin-top:14px;line-height:1.2}
+.ev h3 span{font-family:'Pinyon Script',cursive;font-weight:400;color:var(--blue);font-size:1.15em;letter-spacing:0}
+.ev>p{color:var(--muted);margin-top:12px}
+.ev-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.ev-meta div{background:var(--sky-2);border-radius:16px;padding:14px}
+.ev-meta small{display:block;font-size:12px;color:var(--muted)}
+.ev-meta b{font-size:15px}
+.ev blockquote{margin-top:22px;padding:16px 18px;border-left:3px solid var(--blue);background:#f6faff;border-radius:0 14px 14px 0;color:var(--blue-deep);font-size:15px}
+.ev blockquote cite{display:block;font-style:normal;font-size:12px;font-weight:700;letter-spacing:1px;margin-top:6px;color:var(--blue)}
+.outreach{display:flex;gap:18px;align-items:center;margin-top:18px;background:#fff;border-radius:22px;padding:14px;box-shadow:0 20px 40px -34px rgba(15,91,181,.6)}
+.outreach img{width:84px;height:110px;object-fit:cover;border-radius:14px;flex:none}
+.outreach strong{font-family:var(--display);font-size:16px;display:block}
+.outreach p{font-size:14px;color:var(--muted)}
+.outreach a{font-size:13px;color:var(--blue);font-weight:600}
+
+/* ---------- Credits ---------- */
+.credits{background:var(--cream)}
+.cgrid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.credit{background:#fff;border-radius:20px;padding:22px 20px;position:relative;overflow:hidden}
+.credit::after{content:'';position:absolute;right:-6px;bottom:-14px;width:46px;height:70px;opacity:.07;background:var(--blue);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 90'%3E%3Cpath d='M25 0h10v26h25v10H35v54H25V36H0V26h25z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 90'%3E%3Cpath d='M25 0h10v26h25v10H35v54H25V36H0V26h25z'/%3E%3C/svg%3E") center/contain no-repeat}
+.credit .ini{width:42px;height:42px;border-radius:14px;background:linear-gradient(160deg,#e3f0fc,#a9d2f7);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:17px;text-shadow:0 1px 6px rgba(15,91,181,.4)}
+.credit b{display:block;font-size:17px;margin-top:14px}
+.credit p{font-size:13px;color:var(--muted);margin-top:2px}
 .note{margin-top:22px;font-size:13px;color:var(--muted);text-align:center}
 
-/* Schedule & Contact */
+/* ---------- Contact ---------- */
 .contact{background:linear-gradient(180deg,var(--cream) 0%,var(--sky) 100%)}
 .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:50px}
 .panel{background:#fff;border-radius:28px;padding:36px;box-shadow:0 30px 60px -40px rgba(15,91,181,.5)}
 .panel h3{font-size:22px}
-.event{display:flex;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid #edf1f6}
-.event:last-child{border-bottom:0}
-.event .date{flex:none;width:66px;height:66px;border-radius:18px;background:var(--sky-2);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--blue-deep);font-weight:700;line-height:1.1}
-.event .date b{font-size:22px}
-.event .date small{font-size:11px;letter-spacing:1px}
-.event strong{display:block;font-size:16px}
-.event span{font-size:13px;color:var(--muted)}
+.panel>p{color:var(--muted);margin-top:8px;font-size:15px}
 .ways{display:grid;gap:12px;margin-top:22px}
 .way{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:var(--sky-2);transition:transform .2s,background .2s}
 .way:hover{transform:translateX(4px);background:#dcecfb}
 .way i{flex:none;width:42px;height:42px;border-radius:13px;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal;font-size:18px}
 .way strong{display:block;font-size:15px}
 .way span{font-size:13px;color:var(--muted)}
-.inquiry{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.inquiry{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
 .chip{font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid #d6e5f5;color:#2b5a91;background:#fff}
+.prayer{display:flex;flex-direction:column;justify-content:center;text-align:center;background:linear-gradient(170deg,#fffdf4 0%,#e9f4ff 40%,#bfdcf7 100%);position:relative;overflow:hidden}
+.prayer .vrays{position:absolute;inset:-30% -20% auto -20%;height:100%;background:repeating-conic-gradient(from 160deg at 50% 0%,rgba(255,240,190,0) 0deg,rgba(255,240,190,.5) 3deg,rgba(255,240,190,0) 6deg,rgba(255,240,190,0) 11deg);-webkit-mask:radial-gradient(ellipse 60% 80% at 50% 0%,#000,transparent 75%);mask:radial-gradient(ellipse 60% 80% at 50% 0%,#000,transparent 75%)}
+.prayer>*{position:relative}
+.prayer svg.pc{width:22px;height:34px;fill:#e2b04a;margin:0 auto 18px;filter:drop-shadow(0 0 12px rgba(255,220,140,.9))}
+.prayer h3{font-family:var(--display);font-size:24px;color:var(--blue-deep);letter-spacing:-.5px}
+.prayer p{color:#2b5a91;margin-top:10px;font-size:15px}
 
-/* Footer */
-footer{background:var(--blue);color:#fff;padding:70px 0 40px;overflow:hidden}
-footer .big{font-family:'Pinyon Script',cursive;font-size:clamp(48px,8vw,110px);line-height:1;opacity:.95}
-footer .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:30px;padding-top:26px;border-top:1px solid rgba(255,255,255,.25);font-size:14px}
+/* ---------- Footer ---------- */
+footer{background:var(--blue);color:#fff;padding:80px 0 40px;overflow:hidden;position:relative}
+footer .fcross{position:absolute;right:6%;top:-30px;width:180px;height:270px;fill:rgba(255,255,255,.08)}
+footer .big{font-family:'Pinyon Script',cursive;font-size:clamp(48px,8vw,110px);line-height:1;opacity:.95;position:relative}
+.sdg{position:relative;display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;letter-spacing:3px;opacity:.85}
+.sdg svg{width:10px;height:15px;fill:#fff}
+footer .row{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:30px;padding-top:26px;border-top:1px solid rgba(255,255,255,.25);font-size:14px}
 footer .links{display:flex;gap:22px}
 footer .links a{opacity:.85}
 footer .links a:hover{opacity:1}
@@ -212,25 +272,44 @@ footer .links a:hover{opacity:1}
   .mobile-nav{position:absolute;top:72px;left:16px;right:16px;border-radius:20px;padding:8px;flex-direction:column;background:rgba(20,60,130,.55)}
   .mobile-nav.open{display:flex}
   .mobile-nav a{color:#fff;padding:13px 16px;border-radius:14px;font-size:15px}
-  .mobile-nav a:hover{background:rgba(255,255,255,.12)}
-  .about .grid,.cgrid{grid-template-columns:1fr;gap:40px}
-  .albums,.vgrid{grid-template-columns:1fr 1fr}
-  .mgrid{grid-template-columns:repeat(3,1fr)}
+  .about .grid,.cgrid,.ministry .grid{grid-template-columns:1fr;gap:40px}
+  .poster{max-width:420px;margin:0 auto}
+  .releases,.vgrid{grid-template-columns:1fr 1fr}
+  .cgrid4{grid-template-columns:repeat(2,1fr)}
   .player{display:none}
+  .story .tl-wrap::before{left:18px}
+  .tl{grid-template-columns:36px 1fr;gap:16px}
+  .tl .pin{grid-column:1}
+  .tl:nth-child(odd) .box,.tl:nth-child(even) .box{grid-column:2;text-align:left}
 }
 @media (max-width:600px){
   section{padding:84px 0}
-  .albums,.vgrid{grid-template-columns:1fr}
-  .mgrid{grid-template-columns:1fr 1fr}
-  .values{grid-template-columns:1fr}
-  .panel{padding:26px}
-  .verse{padding:40px 28px;min-height:320px}
+  .releases{grid-template-columns:1fr}
+  .vgrid{grid-template-columns:1fr 1fr;gap:12px}
+  .vcard{aspect-ratio:3/4.2;padding:14px;border-radius:18px}
+  .vcard h3{font-size:15px}
+  .vcard p{display:none}
+  .vcard small{font-size:10px;letter-spacing:1px}
+  .vcard .play{width:34px;height:34px;top:10px;right:10px;font-size:11px}
+  .hero-content{padding-top:118px}
+  .values,.ev-meta{grid-template-columns:1fr}
+  .panel,.ev{padding:26px}
+  .verse{padding:40px 28px;min-height:380px}
   .cta .btn{width:100%;justify-content:center}
   .cta{width:100%;max-width:340px}
+  .dove.d-1{width:46px}
 }
 </style>
 </head>
 <body>
+
+<!-- 공용 아이콘 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cross" viewBox="0 0 60 90"><path d="M25 0h10v26h25v10H35v54H25V36H0V26h25z"/></symbol>
+  <symbol id="dove" viewBox="0 0 120 88"><path d="M8 52C20 54 30 52 40 47C44 30 52 14 68 4C66 16 66 28 70 38C76 34 84 32 92 33C96 30 101 30 104 33L114 33L105 37C104 46 96 54 84 58C72 62 58 62 48 60L30 70L34 60C24 60 14 57 8 52Z"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 3v11.6A3.5 3.5 0 1 0 11 18V8h8v6.6A3.5 3.5 0 1 0 21 18V3z"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><path d="M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8 0a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM1 20c0-3.3 3.1-6 7-6s7 2.7 7 6v1H1zm15-6c3.6 0 7 2.3 7 6v1h-6v-1c0-2.4-1-4.4-2.6-5.8.5-.1 1-.2 1.6-.2z"/></symbol>
+</svg>
 
 <header id="top">
   <div class="wrap bar">
@@ -238,9 +317,10 @@ footer .links a:hover{opacity:1}
     <nav aria-label="주요 메뉴">
       <a href="#about">소개</a>
       <a href="#music">음원</a>
+      <a href="#story">발자취</a>
       <a href="#videos">영상</a>
-      <a href="#members">멤버</a>
-      <a href="#contact">일정 · 섭외</a>
+      <a href="#ministry">사역</a>
+      <a href="#contact">섭외</a>
     </nav>
     <a href="#contact" class="btn-contact"><i>✉</i>섭외 문의</a>
     <button class="menu-btn glass" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false">☰</button>
@@ -248,23 +328,33 @@ footer .links a:hover{opacity:1}
   <div class="mobile-nav glass" id="mobileNav">
     <a href="#about">소개</a>
     <a href="#music">음원</a>
+    <a href="#story">발자취</a>
     <a href="#videos">영상</a>
-    <a href="#members">멤버</a>
-    <a href="#contact">일정 · 섭외</a>
+    <a href="#ministry">사역</a>
+    <a href="#contact">섭외</a>
   </div>
 </header>
 
 <main>
   <!-- HERO -->
-  <section class="hero" style="padding:0">
+  <section class="hero">
     <img class="poster" src="assets/hero-poster.jpg" alt="" aria-hidden="true">
     <video autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg" aria-hidden="true">
       <source src="assets/hero-loop.mp4" type="video/mp4">
     </video>
+    <div class="halo" aria-hidden="true"></div>
+    <div class="rays" aria-hidden="true"></div>
+    <div class="doves" aria-hidden="true">
+      <div class="dove d-1"><svg viewBox="0 0 120 88"><use href="#dove"/></svg></div>
+      <div class="dove d-2"><svg viewBox="0 0 120 88"><use href="#dove"/></svg></div>
+      <div class="dove d-3"><svg viewBox="0 0 120 88"><use href="#dove"/></svg></div>
+    </div>
+
     <div class="wrap hero-content">
-      <span class="tag glass fu d1">THE 2ND SINGLE · Fearless in your Love</span>
+      <div class="light-cross fu d1" aria-hidden="true"><svg viewBox="0 0 60 90"><use href="#cross"/></svg></div>
+      <span class="tag glass fu d1">NEW · 2nd Single 「Fearless in your Love」</span>
       <h1 class="fu d2">We praise the Lord<br>by <em>eunoia</em></h1>
-      <p class="sub fu d3">아름다운 마음으로 하나님을 노래하는 워십밴드,<br>유노이아 프레이즈입니다.</p>
+      <p class="sub fu d3">하나님을 향한 선한 마음으로,<br>처음 느낀 찬양의 기쁨을 잊지 않고 함께 예배합니다.</p>
       <div class="cta fu d4">
         <a href="https://linktr.ee/eunoiapraise" target="_blank" rel="noopener" class="btn btn-white">♪ 음원 듣기</a>
         <a href="#contact" class="btn btn-glass glass">섭외 · 문의하기</a>
@@ -273,7 +363,7 @@ footer .links a:hover{opacity:1}
 
     <div class="player fu d5" aria-label="최신 발매곡">
       <div class="card">
-        <div class="cover">F</div>
+        <img class="cover" src="assets/cover-fearless.jpg" alt="Fearless in your Love 커버">
         <div class="meta">
           <div class="title">Fearless in your Love</div>
           <div class="artist">eunoia praise · 2nd single</div>
@@ -281,7 +371,7 @@ footer .links a:hover{opacity:1}
         </div>
       </div>
       <div class="ctrl">
-        <a href="#music">이전 곡</a>
+        <a href="#music">다른 곡</a>
         <button class="heart" id="heart" aria-label="좋아요" aria-pressed="false">♡</button>
         <a href="https://linktr.ee/eunoiapraise" target="_blank" rel="noopener">듣기</a>
       </div>
@@ -289,25 +379,25 @@ footer .links a:hover{opacity:1}
   </section>
 
   <!-- ABOUT -->
-  <section class="about" id="about">
+  <section class="about patterned" id="about">
     <div class="wrap grid">
       <div class="reveal">
-        <p class="eyebrow">About us</p>
-        <h2 class="h2">선한 마음으로 부르는<br><span class="script">praise</span></h2>
-        <p class="lead">유노이아(eunoia)는 ‘아름다운 생각, 선한 마음’이라는 뜻을 가진 그리스어입니다. 우리는 그 마음으로 하나님을 찬양하고, 예배의 자리마다 하늘처럼 맑고 따뜻한 소리를 전하고 싶습니다.</p>
-        <div class="word"><b>εὔνοια</b><span>eu(좋은) + nous(마음, 생각)</span></div>
+        <p class="eyebrow"><svg viewBox="0 0 60 90"><use href="#cross"/></svg>About us</p>
+        <h2 class="h2">선한 마음으로 드리는<br><span class="script">praise</span></h2>
+        <p class="lead">eunoia는 하나님을 향한 선한 마음으로, 처음 느꼈던 찬양의 기쁨을 잊지 않고 마음을 다해 찬양하며 함께 예배하는 팀입니다. 우리는 각자의 삶 속에서 하나님을 예배하며 그 기쁨과 감사로 살아가는 ‘모두 같은 예배자’들입니다.</p>
+        <div class="word"><b>εὔνοια</b><span>선한 마음 · eu(좋은) + nous(마음)</span></div>
         <div class="values">
-          <div><strong>예배</strong><small>모든 무대는 예배의 자리</small></div>
-          <div><strong>창작</strong><small>우리 고백을 담은 곡</small></div>
-          <div><strong>공동체</strong><small>함께 지키는 하나 됨</small></div>
+          <div><i><svg viewBox="0 0 60 90"><use href="#cross"/></svg></i><strong>예배</strong><small>모든 무대는 예배의 자리</small></div>
+          <div><i><svg viewBox="0 0 24 24"><use href="#i-music"/></svg></i><strong>창작</strong><small>우리의 고백을 담은 찬양</small></div>
+          <div><i><svg viewBox="0 0 24 24"><use href="#i-people"/></svg></i><strong>공동체</strong><small>하나 됨을 힘써 지키는 우리</small></div>
         </div>
       </div>
       <div class="verse reveal">
-        <div class="cloud" style="width:260px;height:120px;top:-30px;right:-40px"></div>
-        <div class="cloud" style="width:200px;height:90px;top:70px;left:-60px;opacity:.6"></div>
-        <div class="cloud" style="width:160px;height:70px;top:30px;right:120px;opacity:.5"></div>
-        <blockquote>“My heart is fixed, O God;<br>I will sing and give praise.”</blockquote>
-        <p class="ko">하나님이여 내 마음을 정하였사오니<br>내가 노래하며 찬양하리로다</p>
+        <div class="vrays" aria-hidden="true"></div>
+        <svg class="vcross" viewBox="0 0 60 90" aria-hidden="true"><use href="#cross"/></svg>
+        <svg class="vdove" viewBox="0 0 120 88" aria-hidden="true"><use href="#dove"/></svg>
+        <blockquote>하나님이여 내 마음을 정하였사오니<br>내가 노래하며 나의 마음을 다하여<br>찬양하리로다</blockquote>
+        <p class="en">“My heart is fixed, O God; I will sing and give praise.”</p>
         <cite>PSALMS 108:1</cite>
       </div>
     </div>
@@ -318,44 +408,59 @@ footer .links a:hover{opacity:1}
     <div class="wrap">
       <div class="head reveal">
         <div>
-          <p class="eyebrow">Discography</p>
-          <h2 class="h2">우리가 발매한 <span class="script">songs</span></h2>
+          <p class="eyebrow"><svg viewBox="0 0 60 90"><use href="#cross"/></svg>Discography</p>
+          <h2 class="h2">우리가 드린 <span class="script">songs</span></h2>
         </div>
         <a href="https://linktr.ee/eunoiapraise" target="_blank" rel="noopener" class="btn btn-blue">모든 플랫폼에서 듣기 →</a>
       </div>
-      <div class="albums">
-        <article class="album reveal">
-          <div class="art art-1">
-            <div class="puff" style="width:70%;height:30%;bottom:-6%;left:15%"></div>
-            <span class="badge">2ND SINGLE</span>
-            <span class="t">Fearless<br>in your Love</span>
-            <span class="mini">eunoia</span>
-          </div>
+      <div class="releases">
+        <article class="rel reveal">
+          <div class="cv"><img src="assets/cover-fearless.jpg" alt="Fearless in your Love 앨범 커버" loading="lazy"></div>
+          <span class="badge">THE 2ND SINGLE</span>
           <h3>Fearless in your Love</h3>
-          <p class="info">The 2nd Single · 2026</p>
-          <p class="ref">“perfect love drives out fear” — 1 John 4:18</p>
+          <p class="ko">나는 두렵지 않습니다</p>
+          <p class="date">2026. 11. 12 발매</p>
+          <p class="ref">“사랑 안에 두려움이 없고 온전한 사랑이 두려움을 내쫓나니” — 요한일서 4:18</p>
         </article>
-        <article class="album reveal">
-          <div class="art art-2">
-            <span class="badge">1ST ALBUM</span>
-            <span class="t">The King</span>
-            <span class="mini">eunoia</span>
-          </div>
+        <article class="rel reveal">
+          <div class="cv"><img src="assets/cover-the-king.jpg" alt="The King 앨범 커버" loading="lazy"></div>
+          <span class="badge">THE 1ST ALBUM</span>
           <h3>The King</h3>
-          <p class="info">The 1st Album · 2026</p>
-          <p class="ref">“I will extol you, my God the King” — Psalm 145:1</p>
+          <p class="date">2026. 07. 29 발매 · 4곡</p>
+          <ol class="tracks">
+            <li><span>01</span>모든 것이 주를 위해</li>
+            <li><span>02</span>왕의 왕 예수</li>
+            <li><span>03</span>나의 벽 깨뜨리고</li>
+            <li><span>04</span>먼저 사랑했단다</li>
+          </ol>
         </article>
-        <article class="album reveal">
-          <div class="art art-3">
-            <div class="puff" style="width:55%;height:25%;top:10%;left:-10%;opacity:.9"></div>
-            <span class="badge">1ST SINGLE</span>
-            <span class="t">the first<br>single</span>
-            <span class="mini">eunoia</span>
-          </div>
-          <h3>The 1st Single</h3>
-          <p class="info">The 1st Single</p>
-          <p class="ref">유노이아의 첫 번째 고백</p>
+        <article class="rel reveal">
+          <div class="cv"><img src="assets/cover-all-for-you.jpg" alt="모든 것이 주를 위해 싱글 커버" loading="lazy"></div>
+          <span class="badge">THE 1ST SINGLE</span>
+          <h3>모든 것이 주를 위해</h3>
+          <p class="ko">All for you, Lord!</p>
+          <p class="date">2026. 05. 21 발매</p>
+          <p class="ref">우리의 모든 것이 주로 인하여 시작되었고, 오직 주를 위해 살아갈 것입니다.</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story patterned" id="story">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="eyebrow"><svg viewBox="0 0 60 90"><use href="#cross"/></svg>Our journey<svg viewBox="0 0 60 90"><use href="#cross"/></svg></p>
+        <h2 class="h2">은혜로 걸어온 <span class="script">steps</span></h2>
+        <p class="lead">2026년 5월, 첫 싱글부터 지금까지의 이야기예요.</p>
+      </div>
+      <div class="tl-wrap">
+        <div class="tl reveal"><div class="pin"><svg viewBox="0 0 60 90"><use href="#cross"/></svg></div><div class="box"><time>2026. 05. 21</time><strong>첫 싱글 「모든 것이 주를 위해」 발매</strong><p>찬양의 기쁨 하나로 모인 우리의 첫 번째 고백</p></div></div>
+        <div class="tl reveal"><div class="pin"><svg viewBox="0 0 60 90"><use href="#cross"/></svg></div><div class="box"><time>2026. 07</time><strong>여름 사역 · 수련회 찬양</strong><p>구미등대교회 청년 수련회와 함께한 외부 사역</p></div></div>
+        <div class="tl reveal"><div class="pin"><svg viewBox="0 0 60 90"><use href="#cross"/></svg></div><div class="box"><time>2026. 07. 29</time><strong>1집 「The King」 발매</strong><p>“왕이신 나의 하나님이여 내가 주를 높이고” — 시편 145:1</p></div></div>
+        <div class="tl reveal"><div class="pin"><svg viewBox="0 0 60 90"><use href="#cross"/></svg></div><div class="box"><time>2026. 07 – 10</time><strong>라이브 커버 시리즈</strong><p>그리스도의 계절, 밀알, 날 살피시는 주 등 함께 부른 찬양들</p></div></div>
+        <div class="tl reveal"><div class="pin"><svg viewBox="0 0 60 90"><use href="#cross"/></svg></div><div class="box"><time>2026. 11. 08</time><strong>첫 오픈워십 「Restored in Love」</strong><p>신청이 일찍 마감되어 더 넓은 곳(THE WIND, 홍대)으로 옮겨 진행</p></div></div>
+        <div class="tl reveal"><div class="pin"><svg viewBox="0 0 60 90"><use href="#cross"/></svg></div><div class="box"><time>2026. 11. 12</time><strong>2nd 싱글 「Fearless in your Love」 발매</strong><p>온전한 사랑 안에서 두려움 없음을 고백하는 노래</p></div></div>
       </div>
     </div>
   </section>
@@ -364,88 +469,102 @@ footer .links a:hover{opacity:1}
   <section class="videos" id="videos">
     <div class="wrap">
       <div class="reveal">
-        <p class="eyebrow">Live & Cover</p>
-        <h2 class="h2">함께 부른 <span class="script">moments</span></h2>
-        <p class="lead">라이브 커버와 연습실 영상을 인스타그램에서 만나 보세요.</p>
+        <p class="eyebrow"><svg viewBox="0 0 60 90"><use href="#cross"/></svg>Live & Cover</p>
+        <h2 class="h2">함께 부른 <span class="script">worship</span></h2>
+        <p class="lead">누르면 인스타그램에서 영상을 볼 수 있어요.</p>
       </div>
       <div class="vgrid">
-        <a class="vcard reveal" href="https://www.instagram.com/eunoia_praise/reel/DfzHQSUTJeY/" target="_blank" rel="noopener">
-          <img src="assets/thumb-1.jpg" alt="" loading="lazy">
-          <span class="play glass">▶</span>
-          <small>LIVE</small>
-          <h3>나는 두렵지 않습니다</h3>
-          <p>당신의 온전한 사랑 안에 있기에</p>
-        </a>
-        <a class="vcard reveal" href="https://www.instagram.com/eunoia_praise/reel/Deg6J_lzHbX/" target="_blank" rel="noopener">
-          <img src="assets/thumb-2.jpg" alt="" loading="lazy">
-          <span class="play glass">▶</span>
-          <small>COVER</small>
-          <h3>나의 벽 깨뜨리고</h3>
-          <p>숨겨진 CCM 명곡</p>
-        </a>
-        <a class="vcard reveal" href="https://www.instagram.com/eunoia_praise/reel/Dd8q9QCz7Ct/" target="_blank" rel="noopener">
-          <img src="assets/thumb-3.jpg" alt="" loading="lazy">
-          <span class="play glass">▶</span>
-          <small>COVER</small>
-          <h3>작고 약한 내 모습</h3>
-          <p>너를 위해 기도해</p>
-        </a>
+        <a class="vcard reveal" href="https://www.instagram.com/eunoia_praise/reel/DfzHQSUTJeY/" target="_blank" rel="noopener"><img src="assets/v-fearless-live.jpg" alt="" loading="lazy"><span class="play glass">▶</span><small>LIVE · 2026.11</small><h3>나는 두렵지 않습니다</h3><p>Fearless in your Love 라이브</p></a>
+        <a class="vcard reveal" href="https://www.instagram.com/eunoia_praise/reel/DbXwJHyTPTJ/" target="_blank" rel="noopener"><img src="assets/v-king-of-kings.jpg" alt="" loading="lazy"><span class="play glass">▶</span><small>THE KING · TRACK 2</small><h3>왕의 왕 예수</h3><p>1집 발매 라이브</p></a>
+        <a class="vcard reveal" href="https://www.instagram.com/eunoia_praise/reel/DbacFPDzrOZ/" target="_blank" rel="noopener"><img src="assets/v-my-wall.jpg" alt="" loading="lazy"><span class="play glass">▶</span><small>THE KING · TRACK 3</small><h3>나의 벽 깨뜨리고</h3><p>곡에 담긴 간증과 함께</p></a>
+        <a class="vcard reveal" href="https://www.instagram.com/eunoia_praise/reel/Dd8q9QCz7Ct/" target="_blank" rel="noopener"><img src="assets/v-small-weak.jpg" alt="" loading="lazy"><span class="play glass">▶</span><small>COVER · 2026.10</small><h3>작고 약한 내 모습</h3><p>너를 위해 기도해</p></a>
+        <a class="vcard reveal" href="https://www.instagram.com/eunoia_praise/reel/DdlpabqTZyl/" target="_blank" rel="noopener"><img src="assets/v-shepherd.jpg" alt="" loading="lazy"><span class="play glass">▶</span><small>COVER · 2026.09</small><h3>사랑하는 나의 목자여</h3><p>주의 성전에 늘 머물게 하소서</p></a>
+        <a class="vcard reveal" href="https://www.instagram.com/eunoia_praise/reel/DdBswzETTrC/" target="_blank" rel="noopener"><img src="assets/v-lords-dream.jpg" alt="" loading="lazy"><span class="play glass">▶</span><small>COVER · 2026.09</small><h3>주의 꿈을 안고</h3><p>부흥과 회복은 나로부터</p></a>
+        <a class="vcard reveal" href="https://www.instagram.com/eunoia_praise/reel/Dcdk75BTLyC/" target="_blank" rel="noopener"><img src="assets/v-search-me.jpg" alt="" loading="lazy"><span class="play glass">▶</span><small>COVER · 2026.08</small><h3>날 살피시는 주</h3><p>하나님과 잠잠히 대화하고 싶을 때</p></a>
+        <a class="vcard reveal" href="https://www.instagram.com/eunoia_praise/reel/Da0DWEwT5Cx/" target="_blank" rel="noopener"><img src="assets/v-wheat.jpg" alt="" loading="lazy"><span class="play glass">▶</span><small>COVER · 2026.07</small><h3>밀알</h3><p>예수님처럼 살아가게 하소서</p></a>
+        <a class="vcard reveal" href="https://www.instagram.com/eunoia_praise/reel/Dah993xT-pV/" target="_blank" rel="noopener"><img src="assets/v-season.jpg" alt="" loading="lazy"><span class="play glass">▶</span><small>COVER · 2026.07</small><h3>그리스도의 계절</h3><p>선교 시즌에 꼭 들어야 하는 찬양</p></a>
       </div>
     </div>
   </section>
 
-  <!-- MEMBERS -->
-  <section class="members" id="members">
+  <!-- MINISTRY -->
+  <section class="ministry patterned" id="ministry">
     <div class="wrap">
       <div class="reveal">
-        <p class="eyebrow">Members</p>
-        <h2 class="h2">유노이아를 만드는 <span class="script">people</span></h2>
+        <p class="eyebrow"><svg viewBox="0 0 60 90"><use href="#cross"/></svg>Open Worship & Ministry</p>
+        <h2 class="h2">Restored <span class="script">in Love</span></h2>
       </div>
-      <div class="mgrid">
-        <div class="member reveal"><div class="ph"><span>V</span></div><h4>멤버 이름</h4><p>Vocal</p></div>
-        <div class="member reveal"><div class="ph"><span>V</span></div><h4>멤버 이름</h4><p>Vocal</p></div>
-        <div class="member reveal"><div class="ph"><span>K</span></div><h4>멤버 이름</h4><p>Keys</p></div>
-        <div class="member reveal"><div class="ph"><span>G</span></div><h4>멤버 이름</h4><p>Guitar</p></div>
-        <div class="member reveal"><div class="ph"><span>D</span></div><h4>멤버 이름</h4><p>Drums</p></div>
+      <div class="grid">
+        <div class="poster reveal"><img src="assets/poster-restored.jpg" alt="Restored in Love 오픈워십 포스터" loading="lazy"></div>
+        <div class="reveal">
+          <div class="ev">
+            <span class="state">✦ 첫 오픈워십 · 신청 마감</span>
+            <h3>다시, 사랑으로<br><span>Restored in Love</span></h3>
+            <p>지친 마음으로 하루를 살아내고 있다면, 다시 하나님의 사랑 안에서 일어나고 싶다면 함께하는 예배였어요. 예상보다 많은 분들이 신청해 주셔서 더 넓은 장소로 옮겨 진행했습니다.</p>
+            <div class="ev-meta">
+              <div><small>일시</small><b>2026.11.08 (주일) 오후 8시</b></div>
+              <div><small>장소</small><b>THE WIND (홍대)</b></div>
+              <div><small>입장</small><b>무료 · 사전 신청</b></div>
+            </div>
+            <blockquote>사랑 안에 두려움이 없고 온전한 사랑이 두려움을 내쫓나니<cite>1 JOHN 4:18</cite></blockquote>
+          </div>
+          <div class="outreach">
+            <img src="assets/v-gumi-retreat.jpg" alt="" loading="lazy">
+            <div><strong>외부 사역 · 청년 수련회</strong><p>구미등대교회 청년들과 함께 뜨겁게 찬양했던 여름 사역</p><a href="https://www.instagram.com/eunoia_praise/reel/DbF7FnhzFJ2/" target="_blank" rel="noopener">비하인드 보기 →</a></div>
+          </div>
+        </div>
       </div>
-      <p class="note">※ 멤버 사진과 이름은 곧 업데이트됩니다.</p>
     </div>
   </section>
 
-  <!-- SCHEDULE & CONTACT -->
+  <!-- CREDITS -->
+  <section class="credits" id="people">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="eyebrow"><svg viewBox="0 0 60 90"><use href="#cross"/></svg>People<svg viewBox="0 0 60 90"><use href="#cross"/></svg></p>
+        <h2 class="h2">함께 찬양을 만든 <span class="script">people</span></h2>
+        <p class="lead">1집 「The King」과 2nd 싱글 크레딧에 이름을 올린 사람들이에요.</p>
+      </div>
+      <div class="cgrid4">
+        <div class="credit reveal"><div class="ini">임</div><b>임소명</b><p>Producer · 작사 · 작곡 · 편곡 · Piano · Synth · Vocal</p></div>
+        <div class="credit reveal"><div class="ini">장</div><b>장재식</b><p>Vocal · Acoustic Guitar</p></div>
+        <div class="credit reveal"><div class="ini">차</div><b>차효정</b><p>Vocal · 작사</p></div>
+        <div class="credit reveal"><div class="ini">강</div><b>강동현</b><p>Bass · Mix & Mastering (2nd Single)</p></div>
+        <div class="credit reveal"><div class="ini">김</div><b>김주혜</b><p>Electric Guitar</p></div>
+        <div class="credit reveal"><div class="ini">김</div><b>김범균</b><p>Drums · 편곡 (The King)</p></div>
+        <div class="credit reveal"><div class="ini">강</div><b>강슬아</b><p>Drums (2nd Single)</p></div>
+        <div class="credit reveal"><div class="ini">서</div><b>서가현</b><p>Artwork</p></div>
+      </div>
+      <p class="note">Special thanks to God ✝</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
   <section class="contact" id="contact">
     <div class="wrap">
       <div class="reveal">
-        <p class="eyebrow">Schedule & Booking</p>
+        <p class="eyebrow"><svg viewBox="0 0 60 90"><use href="#cross"/></svg>Booking</p>
         <h2 class="h2">함께 <span class="script">worship</span> 해요</h2>
-        <p class="lead">예배 · 집회 · 수련회 · 공연 섭외는 언제든 편하게 연락 주세요.</p>
+        <p class="lead">예배 · 청년 집회 · 수련회 · 오픈워십 섭외는 언제든 편하게 연락 주세요.</p>
       </div>
       <div class="cgrid">
-        <div class="panel reveal">
-          <h3>다가오는 일정</h3>
-          <div class="event">
-            <div class="date"><small>OPEN</small><b>W</b></div>
-            <div><strong>Restored in Love · Open Worship</strong><span>자세한 일시와 장소는 인스타그램에서 안내해요</span></div>
-          </div>
-          <div class="event">
-            <div class="date"><small>NEW</small><b>♪</b></div>
-            <div><strong>2nd Single “Fearless in your Love”</strong><span>지금 모든 음원 플랫폼에서 들을 수 있어요</span></div>
-          </div>
-          <div class="event">
-            <div class="date"><small>SOON</small><b>+</b></div>
-            <div><strong>다음 일정 준비 중</strong><span>인스타그램을 팔로우하면 가장 먼저 알 수 있어요</span></div>
-          </div>
-        </div>
         <div class="panel reveal">
           <h3>섭외 · 문의</h3>
           <div class="ways">
             <a class="way" href="mailto:eunoiapraise@gmail.com?subject=%5B%EC%84%AD%EC%99%B8%20%EB%AC%B8%EC%9D%98%5D%20"><i>✉</i><div><strong>eunoiapraise@gmail.com</strong><span>메일로 섭외 문의하기</span></div></a>
-            <a class="way" href="https://www.instagram.com/eunoia_praise/" target="_blank" rel="noopener"><i>◎</i><div><strong>@eunoia_praise</strong><span>인스타그램 DM</span></div></a>
-            <a class="way" href="https://linktr.ee/eunoiapraise" target="_blank" rel="noopener"><i>♪</i><div><strong>linktr.ee/eunoiapraise</strong><span>음원 · 영상 링크 모음</span></div></a>
+            <a class="way" href="https://www.instagram.com/eunoia_praise/" target="_blank" rel="noopener"><i>◎</i><div><strong>@eunoia_praise</strong><span>인스타그램 DM · 새 소식</span></div></a>
+            <a class="way" href="https://linktr.ee/eunoiapraise" target="_blank" rel="noopener"><i>♪</i><div><strong>linktr.ee/eunoiapraise</strong><span>음원 · 영상 · 신청 링크 모음</span></div></a>
           </div>
           <div class="inquiry">
-            <span class="chip">주일 예배</span><span class="chip">청년 집회</span><span class="chip">수련회</span><span class="chip">오픈 워십</span><span class="chip">공연 · 행사</span>
+            <span class="chip">주일 예배</span><span class="chip">청년 집회</span><span class="chip">수련회</span><span class="chip">오픈워십</span><span class="chip">공연 · 행사</span>
           </div>
+        </div>
+        <div class="panel prayer reveal">
+          <div class="vrays" aria-hidden="true"></div>
+          <svg class="pc" viewBox="0 0 60 90" aria-hidden="true"><use href="#cross"/></svg>
+          <h3>다음 예배에서 만나요</h3>
+          <p>새로운 오픈워십과 발매 소식은<br>인스타그램에서 가장 먼저 알려 드려요.</p>
+          <div class="cta" style="margin-top:22px"><a class="btn btn-blue" href="https://www.instagram.com/eunoia_praise/" target="_blank" rel="noopener">인스타그램 팔로우</a></div>
         </div>
       </div>
     </div>
@@ -453,8 +572,10 @@ footer .links a:hover{opacity:1}
 </main>
 
 <footer>
+  <svg class="fcross" viewBox="0 0 60 90" aria-hidden="true"><use href="#cross"/></svg>
   <div class="wrap">
     <div class="big">eunoia praise</div>
+    <div class="sdg"><svg viewBox="0 0 60 90"><use href="#cross"/></svg>SOLI DEO GLORIA</div>
     <div class="row">
       <div>© 2026 eunoia praise · 유노이아 프레이즈</div>
       <div class="links">
