@@ -10,8 +10,9 @@
 <meta property="og:image" content="assets/hero-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <style>
 :root{
   --blue:#1f7fe0;
@@ -22,13 +23,18 @@
   --ink:#14233a;
   --muted:#5b6b82;
   --radius:22px;
+  --display:'Wanted Sans Variable','Wanted Sans','Pretendard Variable',system-ui,sans-serif;
+  --body:'Pretendard Variable',Pretendard,-apple-system,system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Pretendard',-apple-system,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+body{font-family:var(--body);color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
 a{color:inherit;text-decoration:none}
 img,video{display:block;max-width:100%}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* ---------- Type mix: Wanted Sans = 제목·버튼·라벨 / Pretendard = 본문 ---------- */
+.hero h1,.tag,.btn,.btn-contact,header nav,.mobile-nav a,.eyebrow,.h2,.album h3,.vcard h3,.vcard small,.member h4,.member p,.panel h3,.event strong,.event .date,.way strong,.values strong,.player .title,.player .ctrl a,.player .ctrl button,.chip,.art .badge,footer .row,.word b,.verse blockquote,.verse cite{font-family:var(--display)}
 
 /* ---------- Logo ---------- */
 .logo{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:28px;letter-spacing:-.5px;color:#fff;position:relative;line-height:1;display:inline-block}
@@ -62,7 +68,7 @@ header.scrolled .menu-btn{color:var(--ink);background:rgba(20,35,58,.06)}
 .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,40,110,.25) 0%,rgba(10,40,110,0) 35%,rgba(0,0,0,0) 70%,rgba(0,0,0,.25) 100%);pointer-events:none}
 .hero-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(120px,18vh,190px)}
 .tag{border-radius:12px;padding:7px 16px;font-size:13px;letter-spacing:.3px;margin-bottom:22px}
-.hero h1{text-shadow:0 2px 24px rgba(5,30,90,.25);font-weight:500;font-size:clamp(40px,6.4vw,78px);line-height:1.08;letter-spacing:-1.5px;max-width:900px}
+.hero h1{text-shadow:0 2px 24px rgba(5,30,90,.25);font-weight:600;font-size:clamp(40px,6.4vw,78px);line-height:1.08;letter-spacing:-2px;max-width:900px}
 .hero h1 em{font-family:'Pinyon Script',cursive;font-style:normal;font-weight:400;letter-spacing:0;font-size:1.15em;display:inline-block;padding:0 .08em}
 .hero p.sub{text-shadow:0 1px 12px rgba(5,25,70,.65),0 0 2px rgba(5,25,70,.5);font-weight:500;margin-top:22px;max-width:520px;font-size:clamp(15px,1.4vw,18px);color:rgba(255,255,255,.92)}
 .cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;justify-content:center}
@@ -99,8 +105,8 @@ header.scrolled .menu-btn{color:var(--ink);background:rgba(20,35,58,.06)}
 
 /* ---------- Sections ---------- */
 section{padding:120px 0}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--blue)}
-.h2{font-size:clamp(30px,4vw,48px);font-weight:700;letter-spacing:-1px;line-height:1.2;margin-top:12px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue)}
+.h2{font-size:clamp(30px,4vw,48px);font-weight:750;letter-spacing:-1.4px;line-height:1.2;margin-top:12px}
 .h2 .script{font-family:'Pinyon Script',cursive;font-weight:400;color:var(--blue);letter-spacing:0;font-size:1.2em}
 .lead{color:var(--muted);font-size:17px;margin-top:18px;max-width:560px}
 
@@ -109,11 +115,11 @@ section{padding:120px 0}
 .about .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
 .verse{position:relative;border-radius:28px;padding:56px 44px;background:linear-gradient(160deg,#e9f4ff 0%,#cfe6fb 55%,#a9d2f7 100%);overflow:hidden;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end}
 .verse .cloud{position:absolute;border-radius:50%;background:#fff;filter:blur(18px);opacity:.85}
-.verse blockquote{position:relative;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(22px,2.3vw,28px);line-height:1.45;color:var(--blue-deep)}
+.verse blockquote{position:relative;font-weight:600;font-size:clamp(22px,2.3vw,28px);line-height:1.4;letter-spacing:-.5px;color:var(--blue-deep)}
 .verse .ko{position:relative;margin-top:16px;font-size:15px;color:#2b5a91}
 .verse cite{position:relative;display:inline-block;margin-top:18px;font-style:normal;font-size:13px;font-weight:700;letter-spacing:2px;color:var(--blue)}
 .word{display:flex;gap:16px;align-items:baseline;margin-top:34px;padding-top:28px;border-top:1px solid rgba(20,35,58,.1)}
-.word b{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:500;color:var(--blue-deep)}
+.word b{font-size:28px;font-weight:700;letter-spacing:-.5px;color:var(--blue-deep)}
 .word span{color:var(--muted);font-size:15px}
 .values{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
 .values div{background:#fff;border-radius:18px;padding:18px;box-shadow:0 1px 0 rgba(20,35,58,.05)}
@@ -140,9 +146,9 @@ section{padding:120px 0}
 .art-3 .mini{color:var(--blue)}
 .art-3 .badge{color:var(--blue);background:rgba(31,127,224,.1)}
 .art .puff{position:absolute;border-radius:50%;background:#fff;filter:blur(14px)}
-.album h3{margin-top:18px;font-size:19px;padding:0 6px}
+.album h3{margin-top:18px;font-size:19px;font-weight:700;letter-spacing:-.3px;padding:0 6px}
 .album .info{font-size:13px;color:var(--muted);padding:0 6px;margin-top:2px}
-.album .ref{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--blue-deep);padding:0 6px;margin-top:10px}
+.album .ref{font-size:13.5px;color:var(--blue-deep);padding:0 6px;margin-top:10px}
 
 /* Videos */
 .videos{background:var(--sky-2)}
